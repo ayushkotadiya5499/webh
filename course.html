@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ML/DL Course | Production-Grade Learning</title>
+  <meta name="description" content="A simple, production-grade ML/DL course page with curriculum, outcomes, prerequisites, FAQ, and an enroll modal." />
+
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: rgba(255, 255, 255, 0.06);
+      --panel-2: rgba(255, 255, 255, 0.08);
+      --text: rgba(255, 255, 255, 0.92);
+      --muted: rgba(255, 255, 255, 0.7);
+      --border: rgba(255, 255, 255, 0.14);
+      --primary: #7c3aed;
+      --primary-2: #a78bfa;
+      --accent: #22c55e;
+      --danger: #ef4444;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 12px;
+
+      --container: 1100px;
+    }
+
+    /* Light theme override */
+    [data-theme="light"] {
+      --bg: #f6f7fb;
+      --panel: rgba(9, 11, 23, 0.04);
+      --panel-2: rgba(9, 11, 23, 0.06);
+      --text: rgba(9, 11, 23, 0.92);
+      --muted: rgba(9, 11, 23, 0.68);
+      --border: rgba(9, 11, 23, 0.12);
+      --shadow: 0 20px 60px rgba(9, 11, 23, 0.12);
+      --primary: #6d28d9;
+      --primary-2: #8b5cf6;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(124, 58, 237, 0.45), transparent 60%),
+                  radial-gradient(900px 500px at 90% 10%, rgba(34, 197, 94, 0.22), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(0, 0, 0, 0.15);
+      border-bottom: 1px solid var(--border);
+    }
+
+    [data-theme="light"] .topbar {
+      background: rgba(246, 247, 251, 0.7);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 10px 30px rgba(124, 58, 237, 0.35);
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      flex: 0 0 auto;
+    }
+
+    .logo svg { display: block; }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover { color: var(--text); }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: white;
+      box-shadow: 0 16px 40px rgba(124, 58, 237, 0.25);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-primary:hover { opacity: 0.95; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover { background: var(--panel); }
+
+    .iconbtn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .iconbtn:hover { background: var(--panel-2); }
+
+    .hero {
+      padding: 44px 0 24px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .hero-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card:before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background: radial-gradient(600px 240px at 30% 0%, rgba(124, 58, 237, 0.30), transparent 55%),
+                  radial-gradient(460px 200px at 95% 35%, rgba(34, 197, 94, 0.18), transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-card > * { position: relative; }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .kicker .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.18);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin: 14px 0 10px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin: 0 0 18px;
+      max-width: 62ch;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .meta {
+      flex: 1 1 180px;
+      padding: 14px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .meta .label { color: var(--muted); font-weight: 700; font-size: 0.9rem; }
+    .meta .value { font-weight: 900; letter-spacing: -0.02em; margin-top: 6px; }
+
+    .side-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .side-card h2 {
+      font-size: 1.1rem;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .bullets {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .bullets li { margin: 8px 0; }
+
+    .section {
+      padding: 26px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 650;
+      max-width: 68ch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .card h3 {
+      margin: 10px 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .pill {
+      display: inline-flex;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .curriculum {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .curriculum { grid-template-columns: 1fr; }
+    }
+
+    .module-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .module {
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.035);
+    }
+
+    .module-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .module-name {
+      font-weight: 950;
+      letter-spacing: -0.02em;
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .module-duration {
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .module ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 10px;
+    }
+
+    .check {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 14px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.035);
+    }
+
+    .check svg { flex: 0 0 auto; margin-top: 2px; }
+
+    .check b { display: block; margin-bottom: 4px; }
+
+    .check span { color: var(--muted); font-weight: 650; }
+
+    details.faq {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.035);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+    }
+
+    details.faq + details.faq { margin-top: 10px; }
+
+    details.faq summary {
+      list-style: none;
+      cursor: pointer;
+      font-weight: 850;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    details.faq summary::-webkit-details-marker { display: none; }
+
+    .chev {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      transition: transform 0.15s ease;
+      flex: 0 0 auto;
+    }
+
+    details.faq[open] .chev { transform: rotate(180deg); }
+
+    .faq-body {
+      margin-top: 10px;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .enroll {
+      padding: 18px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.28), rgba(34, 197, 94, 0.15));
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .enroll .text h2 { margin: 0 0 6px; letter-spacing: -0.02em; }
+    .enroll .text p { margin: 0; color: var(--muted); font-weight: 650; }
+
+    footer {
+      padding: 34px 0 60px;
+      border-top: 1px solid var(--border);
+      margin-top: 18px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    .footer-grid h3 { margin: 0 0 10px; letter-spacing: -0.02em; }
+    .footer-grid p { margin: 0; color: var(--muted); font-weight: 650; }
+
+    .footer-links { list-style: none; margin: 0; padding: 0; }
+    .footer-links li { margin: 8px 0; }
+    .footer-links a { color: var(--muted); font-weight: 700; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 200;
+    }
+
+    .modal-overlay[aria-hidden="false"] { display: flex; }
+
+    .modal {
+      width: min(720px, 100%);
+      background: rgba(10, 12, 24, 0.88);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+    }
+
+    [data-theme="light"] .modal { background: rgba(255,255,255,0.92); }
+
+    .modal-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-header h2 { margin: 0; letter-spacing: -0.02em; }
+
+    .close-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+
+    .modal-body { padding: 18px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-weight: 850;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      outline: none;
+      font-weight: 700;
+    }
+
+    [data-theme="light"] .field input, [data-theme="light"] .field select {
+      background: rgba(9, 11, 23, 0.03);
+      border-color: rgba(9, 11, 23, 0.14);
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: rgba(167, 139, 250, 0.95);
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.25);
+    }
+
+    .full { grid-column: 1 / -1; }
+
+    .error {
+      margin-top: 8px;
+      color: #fecaca;
+      font-weight: 800;
+      display: none;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.12);
+      padding: 10px 12px;
+      border-radius: 14px;
+    }
+
+    [data-theme="light"] .error {
+      color: #b91c1c;
+      border-color: rgba(239, 68, 68, 0.28);
+      background: rgba(239, 68, 68, 0.10);
+    }
+
+    .success {
+      margin-top: 8px;
+      color: #bbf7d0;
+      font-weight: 900;
+      display: none;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      background: rgba(34, 197, 94, 0.12);
+      padding: 10px 12px;
+      border-radius: 14px;
+    }
+
+    [data-theme="light"] .success {
+      color: #166534;
+      border-color: rgba(34, 197, 94, 0.25);
+      background: rgba(34, 197, 94, 0.10);
+    }
+
+    .modal-footer {
+      padding: 16px 18px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .fineprint {
+      color: var(--muted);
+      font-weight: 650;
+      font-size: 0.92rem;
+      max-width: 46ch;
+    }
+
+    /* Reduce motion */
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="brand" aria-label="Course brand">
+          <div class="logo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2l8 5v10l-8 5-8-5V7l8-5Z" stroke="white" stroke-width="2" opacity="0.9"/>
+              <path d="M8.5 10.2 12 12.2l3.5-2" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            ML/DL <span style="color: var(--primary-2);">Course</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary">
+          <ul>
+            <li><a href="#curriculum">Curriculum</a></li>
+            <li><a href="#outcomes">Outcomes</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <div class="actions">
+          <button class="iconbtn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+            <span id="themeIcon" aria-hidden="true">🌙</span>
+          </button>
+          <button class="btn btn-primary" id="openEnroll" type="button">
+            Enroll Now
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-card">
+            <div class="kicker"><span class="dot" aria-hidden="true"></span> Build models the right way—data → training → deployment</div>
+            <h1>Learn Machine Learning & Deep Learning with production-grade habits</h1>
+            <p class="lead">
+              This course gives you the fundamentals plus the practical engineering patterns used in real ML systems:
+              datasets, evaluation, regularization, robust training loops, and simple deployment-ready thinking.
+            </p>
+
+            <div class="hero-ctas">
+              <button class="btn btn-primary" type="button" data-scroll="#curriculum">
+                View curriculum <span aria-hidden="true">↘</span>
+              </button>
+              <button class="btn btn-ghost" type="button" data-scroll="#faq">
+                Read FAQ
+              </button>
+            </div>
+
+            <div class="meta-row" aria-label="Course highlights">
+              <div class="meta">
+                <div class="label">Duration</div>
+                <div class="value">6 weeks</div>
+              </div>
+              <div class="meta">
+                <div class="label">Workload</div>
+                <div class="value">4–6 hrs/week</div>
+              </div>
+              <div class="meta">
+                <div class="label">Format</div>
+                <div class="value">Projects + guided labs</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="side-card" aria-label="What you will do">
+            <h2>What you’ll build</h2>
+            <ul class="bullets">
+              <li>End-to-end ML pipeline with clean data preprocessing</li>
+              <li>Model training & evaluation (metrics, validation, tuning)</li>
+              <li>Deep learning basics (CNNs/transfer learning concepts)</li>
+              <li>Practical checklist for production reliability</li>
+            </ul>
+            <div style="margin-top: 16px; display:flex; gap:10px; flex-wrap:wrap;">
+              <span class="pill">Beginner-friendly</span>
+              <span class="pill">No frameworks required to start</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="curriculum">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Curriculum</h2>
+            <p class="section-subtitle">A structured path from theory to hands-on implementation.</p>
+          </div>
+        </div>
+
+        <div class="curriculum">
+          <div class="module-list" role="list" aria-label="Modules">
+            <article class="module" role="listitem">
+              <div class="module-top">
+                <h3 class="module-name">Module 1 — Foundations & Setup</h3>
+                <div class="module-duration">Week 1</div>
+              </div>
+              <ul>
+                <li>Problem framing: classification vs regression</li>
+                <li>Data splits, leakage, and baseline models</li>
+                <li>Evaluation metrics and confidence thinking</li>
+              </ul>
+            </article>
+
+            <article class="module" role="listitem">
+              <div class="module-top">
+                <h3 class="module-name">Module 2 — Data & Feature Engineering</h3>
+                <div class="module-duration">Week 2</div>
+              </div>
+              <ul>
+                <li>Preprocessing pipelines and robust transforms</li>
+                <li>Handling missing values & encoding</li>
+                <li>Feature selection and regularization intuition</li>
+              </ul>
+            </article>
+
+            <article class="module" role="listitem">
+              <div class="module-top">
+                <h3 class="module-name">Module 3 — Training & Tuning</h3>
+                <div class="module-duration">Week 3</div>
+              </div>
+              <ul>
+                <li>Cross-validation, hyperparameters, tuning strategy</li>
+                <li>Overfitting signs and mitigation</li>
+                <li>Reproducibility: seeds, logs, experiment tracking</li>
+              </ul>
+            </article>
+
+            <article class="module" role="listitem">
+              <div class="module-top">
+                <h3 class="module-name">Module 4 — Deep Learning Basics</h3>
+                <div class="module-duration">Week 4</div>
+              </div>
+              <ul>
+                <li>Neural network training loop concepts</li>
+                <li>Loss functions, optimizers, and regularization</li>
+                <li>Model debugging: gradients, learning curves</li>
+              </ul>
+            </article>
+
+            <article class="module" role="listitem">
+              <div class="module-top">
+                <h3 class="module-name">Module 5 — CNNs & Practical Vision Ideas</h3>
+                <div class="module-duration">Week 5</div>
+              </div>
+              <ul>
+                <li>Convolutions, pooling, and architecture intuition</li>
+                <li>Transfer learning concepts</li>
+                <li>Data augmentation and evaluation fairness</li>
+              </ul>
+            </article>
+
+            <article class="module" role="listitem">
+              <div class="module-top">
+                <h3 class="module-name">Module 6 — Mini Production Project</h3>
+                <div class="module-duration">Week 6</div>
+              </div>
+              <ul>
+                <li>Build a complete project with clear documentation</li>
+                <li>Production checklist: monitoring, failure cases, rollback thinking</li>
+                <li>Present your results with honest limitations</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="checklist" aria-label="Production-grade focus">
+            <div class="check">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" stroke="var(--primary-2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <b>Evaluation you can trust</b>
+                <span>Split design, metrics, and debugging strategies.</span>
+              </div>
+            </div>
+
+            <div class="check">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" stroke="var(--primary-2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <b>Cleaner ML engineering habits</b>
+                <span>Reproducibility, logging, and failure-case reporting.</span>
+              </div>
+            </div>
+
+            <div class="check">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" stroke="var(--primary-2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <b>Deployment-ready thinking</b>
+                <span>Design choices that won’t break in the real world.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="outcomes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Learning outcomes</h2>
+            <p class="section-subtitle">By the end, you can independently move from dataset to validated model.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill">ML</span>
+            <h3>Train & evaluate classic models</h3>
+            <p style="margin:0; color: var(--muted); font-weight: 650;">
+              Use correct splits, baselines, and meaningful metrics to compare experiments.
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill">Deep Learning</span>
+            <h3>Understand deep training behavior</h3>
+            <p style="margin:0; color: var(--muted); font-weight: 650;">
+              Build intuition for loss/optimizer effects and how to debug training issues.
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill">Production</span>
+            <h3>Ship with reliability mindset</h3>
+            <p style="margin:0; color: var(--muted); font-weight: 650;">
+              Document assumptions, monitor failure modes, and plan for robustness.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="prerequisites">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Prerequisites</h2>
+            <p class="section-subtitle">No heavy math required upfront. Bring curiosity and basic coding skills.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill">Coding</span>
+            <h3>Basic Python</h3>
+            <p style="margin:0; color: var(--muted); font-weight: 650;">Comfortable with functions, loops, and reading errors.</p>
+          </div>
+          <div class="card">
+            <span class="pill">Math</span>
+            <h3>Light statistics</h3>
+            <p style="margin:0; color: var(--muted); font-weight: 650;">Understand averages, variance, and simple probability ideas.</p>
+          </div>
+          <div class="card">
+            <span class="pill">Tools</span>
+            <h3>Git & notebooks</h3>
+            <p style="margin:0; color: var(--muted); font-weight: 650;">Basic usage of notebooks and committing progress.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Enroll section">
+      <div class="container">
+        <div class="enroll">
+          <div class="text">
+            <h2>Ready to start building?</h2>
+            <p>Enroll in under a minute. You’ll get course access details by email.</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button class="btn btn-ghost" type="button" data-scroll="#faq">Questions?</button>
+            <button class="btn btn-primary" type="button" id="openEnroll2">Enroll Now</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">FAQ</h2>
+            <p class="section-subtitle">Fast answers to common questions about the ML/DL course.</p>
+          </div>
+        </div>
+
+        <div class="module-list" aria-label="Frequently asked questions">
+          <details class="faq" open>
+            <summary>
+              <span>Is this course beginner-friendly?</span>
+              <span class="chev" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="faq-body">
+              Yes. We start with the fundamentals and focus on practical engineering habits. You’ll learn how to evaluate and debug models—not just run training once.
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>
+              <span>What will I be able to do after 6 weeks?</span>
+              <span class="chev" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="faq-body">
+              You should be able to build an end-to-end ML project: preprocess data, train models, evaluate correctly, improve results systematically, and document limitations for real usage.
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>
+              <span>Do I need deep math or specific libraries?</span>
+              <span class="chev" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="faq-body">
+              You don’t need advanced math to begin. We emphasize intuition and experimentation. You can use common ML tools, but the course stays focused on concepts and methodology.
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>
+              <span>Is there a final project?</span>
+              <span class="chev" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="faq-body">
+              Yes. The final module is a mini production project where you apply what you learned, report results, and create a clear checklist for reliability.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h3>ML/DL Course</h3>
+            <p>
+              A simple, production-grade learning page with accessible UI patterns, polished styling, and an enroll modal.
+            </p>
+          </div>
+
+          <div>
+            <h3>Quick links</h3>
+            <ul class="footer-links">
+              <li><a href="#curriculum">Curriculum</a></li>
+              <li><a href="#outcomes">Outcomes</a></li>
+              <li><a href="#prerequisites">Prerequisites</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Support</h3>
+            <ul class="footer-links">
+              <li><a href="#" onclick="return false;">Email: support@example.com</a></li>
+              <li><a href="#" onclick="return false;">Status: Operational</a></li>
+              <li><a href="#" onclick="return false;">Policy: Transparent & learner-focused</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="margin-top: 18px; color: var(--muted); font-weight: 700;">
+          © <span id="year"></span> ML/DL Course. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Enroll modal -->
+  <div class="modal-overlay" id="enrollOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="enrollTitle">
+    <div class="modal" role="document">
+      <div class="modal-header">
+        <h2 id="enrollTitle">Enroll in ML/DL Course</h2>
+        <button class="close-btn" type="button" id="closeEnroll" aria-label="Close enrollment form">×</button>
+      </div>
+
+      <div class="modal-body">
+        <form id="enrollForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required placeholder="e.g., Ayush Kotadiya" />
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required placeholder="e.g., you@example.com" />
+            </div>
+
+            <div class="field">
+              <label for="level">Current level</label>
+              <select id="level" name="level" required>
+                <option value="">Select…</option>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="goal">Primary goal</label>
+              <select id="goal" name="goal" required>
+                <option value="">Select…</option>
+                <option>Learn fundamentals</option>
+                <option>Train better models</option>
+                <option>Build deep learning intuition</option>
+                <option>Get production-ready habits</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="notes">Notes (optional)</label>
+              <input id="notes" name="notes" type="text" placeholder="Anything you want us to know?" />
+            </div>
+          </div>
+
+          <div class="error" id="formError" role="alert"></div>
+          <div class="success" id="formSuccess" role="status"></div>
+
+          <div class="modal-footer">
+            <div class="fineprint">
+              By enrolling, you agree to receive course emails. This demo form does not submit anywhere.
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-ghost" id="cancelEnroll">Cancel</button>
+              <button type="submit" class="btn btn-primary">Confirm enrollment</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const overlay = document.getElementById('enrollOverlay');
+      const openers = [document.getElementById('openEnroll'), document.getElementById('openEnroll2')].filter(Boolean);
+      const closeBtn = document.getElementById('closeEnroll');
+      const cancelBtn = document.getElementById('cancelEnroll');
+      const form = document.getElementById('enrollForm');
+
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+
+      const root = document.body;
+      const STORAGE_KEY = 'course_theme';
+
+      function setTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        if (themeIcon) themeIcon.textContent = theme === 'dark' ? '🌙' : '☀️';
+      }
+
+      function initTheme() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === 'light' || saved === 'dark') return setTheme(saved);
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        setTheme(prefersDark ? 'dark' : 'light');
+      }
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+          const next = current === 'dark' ? 'light' : 'dark';
+          localStorage.setItem(STORAGE_KEY, next);
+          setTheme(next);
+        });
+      }
+
+      initTheme();
+
+      function openModal() {
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        // Focus first field
+        const name = document.getElementById('name');
+        if (name) name.focus();
+      }
+
+      function closeModal() {
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        // Clear messages
+        const err = document.getElementById('formError');
+        const ok = document.getElementById('formSuccess');
+        if (err) { err.style.display = 'none'; err.textContent = ''; }
+        if (ok) { ok.style.display = 'none'; ok.textContent = ''; }
+        form?.reset?.();
+      }
+
+      openers.forEach(btn => btn.addEventListener('click', openModal));
+      closeBtn.addEventListener('click', closeModal);
+      cancelBtn.addEventListener('click', closeModal);
+
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeModal();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (overlay.getAttribute('aria-hidden') === 'false' && e.key === 'Escape') {
+          closeModal();
+        }
+      });
+
+      // Smooth scroll helpers
+      document.querySelectorAll('[data-scroll]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const target = document.querySelector(el.getAttribute('data-scroll'));
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // Simple client-side validation
+      function emailLooksValid(email) {
+        // Basic RFC-ish pattern
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const errEl = document.getElementById('formError');
+        const okEl = document.getElementById('formSuccess');
+
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const level = document.getElementById('level').value;
+        const goal = document.getElementById('goal').value;
+
+        let error = '';
+        if (!name) error = 'Please enter your full name.';
+        else if (!email || !emailLooksValid(email)) error = 'Please enter a valid email address.';
+        else if (!level) error = 'Please select your current level.';
+        else if (!goal) error = 'Please select your primary goal.';
+
+        if (error) {
+          if (okEl) { okEl.style.display = 'none'; okEl.textContent = ''; }
+          if (errEl) {
+            errEl.textContent = error;
+            errEl.style.display = 'block';
+          }
+          return;
+        }
+
+        if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+        if (okEl) {
+          okEl.textContent = `Enrollment confirmed (demo)! Check: ${email}`;
+          okEl.style.display = 'block';
+        }
+
+        // Close after a short delay
+        setTimeout(() => {
+          closeModal();
+          // Give visual confirmation by returning focus
+          openers[0]?.focus?.();
+        }, 1400);
+      });
+    })();
+  </script>
+</body>
+</html>
+

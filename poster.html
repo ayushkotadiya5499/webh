@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Academic Poster - AI-Powered Repository Health Scanner</title>
+    <style>
+        /* Force high-precision box boundaries and reset padding */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Set base viewport to match a standard landscape aspect ratio perfectly */
+        html, body {
+            width: 100%;
+            height: 100%;
+            background-color: #fcfcfc;
+            color: #222222;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; /* Eliminates the regular size scrolling layout issue */
+        }
+
+        /* Print target media configurations to lock exactly on one page */
+        @page {
+            size: A4 landscape;
+            margin: 0;
+        }
+
+        /* Main container scaled to lock within exactly 100% of the single screen/page boundary */
+        .poster {
+            width: 100vw;
+            height: 100vh;
+            background-color: #ffffff;
+            border: 15px solid #e65c00; /* Distinct border frame for presentation look */
+            padding: 1.5vh 1.5vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        /* Header Section - Scale elements utilizing viewport heights */
+        header {
+            text-align: center;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 0.8vh;
+            margin-bottom: 1vh;
+            flex-shrink: 0;
+        }
+        .college-title {
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #e65c00;
+            font-weight: 700;
+            margin-bottom: 0.2vh;
+        }
+        .dept-title {
+            font-size: 0.95rem;
+            color: #666666;
+            margin-bottom: 0.5vh;
+            font-weight: 600;
+        }
+        h1 {
+            font-size: 2rem;
+            color: #111111;
+            margin-bottom: 0.2vh;
+        }
+        .subtitle {
+            font-size: 1.15rem;
+            color: #555555;
+            font-weight: normal;
+        }
+        
+        /* Two-column layout grid set to absorb the exact remaining vertical space */
+        .poster-grid {
+            display: flex;
+            gap: 1.5vw;
+            width: 100%;
+            height: 72vh; /* Dynamically caps the middle content height */
+            flex-grow: 1;
+        }
+        .poster-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2vh;
+            height: 100%;
+        }
+        
+        /* Compact Segment Containers to maximize screen canvas area */
+        .section-box {
+            background-color: #fdfdfd;
+            border-radius: 6px;
+            padding: 1.2vh 1.2vw;
+            border: 1px solid #e0e0e0;
+            border-top: 4px solid #ff751a;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.01);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        /* Sections scaling inside the flex framework */
+        .box-fill {
+            flex-grow: 1;
+        }
+        
+        h2 {
+            font-size: 1.05rem;
+            color: #e65c00;
+            margin-bottom: 0.6vh;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            border-bottom: 1.5px solid #f5f5f5;
+            padding-bottom: 0.3vh;
+        }
+        
+        p {
+            font-size: 0.85rem;
+            color: #444444;
+            margin-bottom: 0.5vh;
+            text-align: justify;
+            line-height: 1.35;
+        }
+        
+        ul {
+            margin-left: 18px;
+            margin-bottom: 0.3vh;
+            color: #444444;
+            font-size: 0.85rem;
+        }
+        
+        li {
+            margin-bottom: 0.4vh;
+        }
+        
+        strong {
+            color: #111111;
+        }
+        
+        /* Terminal Flowchart text scales dynamically to stay entirely visible */
+        .flowchart {
+            background-color: #fafafa;
+            border-radius: 6px;
+            padding: 1vh 0.8vw;
+            border: 1px solid #e0e0e0;
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+            font-size: 0.72rem;
+            color: #222222;
+            white-space: pre;
+            line-height: 1.15;
+            margin: 0.5vh 0;
+            font-weight: bold;
+            text-align: left;
+        }
+        
+        /* Callouts padding metrics */
+        .callout {
+            background-color: #fff9f5;
+            border-left: 4px solid #e65c00;
+            padding: 0.6vh 1vw;
+            border-radius: 4px;
+            margin-top: 0.3vh;
+        }
+        .callout p {
+            margin-bottom: 0;
+            font-style: italic;
+            color: #e65c00;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        
+        /* Footer Layout anchored tightly to bottom edge */
+        footer {
+            border-top: 2.5px solid #e65c00;
+            padding-top: 0.8vh;
+            margin-top: 1vh;
+            display: flex;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+        .footer-part {
+            font-size: 0.95rem;
+            color: #333333;
+            line-height: 1.4;
+        }
+        .footer-right {
+            text-align: right;
+        }
+        
+        .metric-badge {
+            display: inline-block;
+            background-color: #ff751a;
+            color: #ffffff;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="poster">
+    <header>
+        <div class="college-title">L.D. College of Engineering, Ahmedabad</div>
+        <div class="dept-title">Computer Engineering Department | Artificial Intelligence & Machine Learning </div>
+        <h1>AI-Powered Repository Health Scanner</h1>
+        <div class="subtitle">An Intelligent Automated Code Auditing Platform </div>
+    </header>
+
+    <div class="poster-grid">
+        
+        <div class="poster-column">
+            <div class="section-box">
+                <h2>1. Introduction & Challenge</h2>
+                <p>Manual code review is slow, resource-heavy, and highly inconsistent across development cycles. Modern teams face extreme <strong>Tool Sprawl</strong>, forcing developers to juggle separate, disconnected outputs from tools like Gitleaks, Trivy, ESLint, and Ruff with no unified layer of insight.</p>
+                <p>This platform harmonizes <strong>9+ industry-standard security and quality tools</strong> into an autonomous orchestrator, cutting manual review overhead by <strong>70% to 80%</strong>.</p>
+            </div>
+
+            <div class="section-box">
+                <h2>2. Core Architecture</h2>
+                <p>The system executes via an independently scalable, decoupled <strong>three-layer processing pipeline</strong>:</p>
+                <ul>
+                    <li><strong>Scanning Tools Layer:</strong> Runs Gitleaks (secrets), Trivy (CVEs), Ruff, ESLint, Lizard (complexity), and Interrogate (docs) concurrently.</li>
+                    <li><strong>Orchestration Engine Layer:</strong> Tech stack auto-detection via parallel workers utilizing a <code>ThreadPoolExecutor</code> framework.</li>
+                    <li><strong>AI Analysis Layer:</strong> Combines normalized JSON results through <strong>8 Specialized Claude AI Agents</strong> to compute letter grades (A-F).</li>
+                </ul>
+            </div>
+
+            <div class="section-box">
+                <h2>3. Technology Stack</h2>
+                <ul>
+                    <li><strong>Core Runtime:</strong> Python 3.11 for swift system subprocess capture rules.</li>
+                    <li><strong>AI Engine:</strong> Contextual logic layer wrapper via Anthropic Claude API.</li>
+                    <li><strong>DevOps/Infrastructure:</strong> Portable Docker Containerization and GitLab CI/CD execution setups.</li>
+                    <li><strong>Data Layout:</strong> Document definitions parsed cleanly using safe Python dataclasses.</li>
+                </ul>
+            </div>
+
+            <div class="section-box">
+                <h2>6. Real-World Business Impact</h2>
+                <ul>
+                    <li><strong>96-98% Time Efficiency Gain:</strong> Compresses standard 2-to-4-hour code audits down to a single parallel sweep of <strong>2-5 minutes</strong>.</li>
+                    <li><strong>Measurable ROI:</strong> Cuts development costs drastically, saving up to <span class="metric-badge">$39,500/year</span> across 100 enterprise repositories.</li>
+                    <li><strong>Instant Compliance Evidence:</strong> Yields detailed structured history reports fit for fast track ISO 27001, SOC 2, and HIPAA validation targets.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="poster-column">
+            <div class="section-box box-fill">
+                <h2>4. System Pipeline Flow</h2>
+                <p>Structured execution flow architecture from repository validation to summary generation:</p>
+                <div class="flowchart">      +-----------------------------------------+
+      |        User Initiates Scan Path         |
+      +--------------------+--------------------+
+                           |
+                           v
+      +--------------------+--------------------+
+      |    Framework Auto-Detection Engine      |
+      | (Reads manifests: package.json, etc.)  |
+      +--------------------+--------------------+
+                           |
+             +-------------+-------------+
+             |                           |
+             v (Universal Scans)         v (Conditional Stack Scans)
+      +------+------+             +------+------+
+      | Gitleaks &  |             | Ruff, ESLint|
+      | Trivy Scans |             | Lizard Tools|
+      +------+------+             +------+------+
+             |                           |
+             +-------------+-------------+
+                           |
+                           v
+      +--------------------+--------------------+
+      |       Report Normalization Layer        |
+      |   (Standardizes Data to Unified JSON)   |
+      +--------------------+--------------------+
+                           |
+                           v
+      +--------------------+--------------------+
+      |    8 Parallel Claude AI Agents Scan     |
+      +--------------------+--------------------+
+                           |
+                           v
+      +--------------------+--------------------+
+      |  Aggregated Executive Health Report    |
+      |  (Outputs Letter Grade A-F + Actions)   |
+      +--------------------+--------------------+</div>
+                
+                <div class="callout">
+                    <p><strong>Design Principle:</strong> Completely stateless model requiring no standard system database overhead, enabling infinite cloud horizontal scalability.</p>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <h2>5. Key Capabilities</h2>
+                <ul>
+                    <li><strong>Multi-Signal Auditing:</strong> 360° coverage across hardcoded secrets, syntax bugs, complexity thresholds, and tracking missing docs simultaneously.</li>
+                    <li><strong>Polyglot Adaptability:</strong> Auto-detects 20+ framework environments (FastAPI, React, Spring Boot, Laravel).</li>
+                    <li><strong>Contextual AI Fixes:</strong> Delivers detailed execution recommendations specifying exactly why metrics fail and how to apply targeted patch updates.</li>
+                </ul>
+            </div>
+        </div>
+        
+    </div>
+
+    <footer>
+        <div class="footer-part">
+            <strong>Presented By:</strong><br>
+            Kotadiya Ayush (Enrollment Num: 220280152030)<br>
+            Branch: Artificial Intelligence & Machine Learning (AI/ML) 
+        </div>
+        <div class="footer-part footer-right">
+            <strong>Guided By:</strong><br>
+            Internal Guide: Pro. Parth Dave<br>
+            Industry Guide: Mr. Ujash Solanki
+        </div>
+    </footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+    "servers": {
+        "context7": {
+            "type": "stdio",
+            "command": "/home/web-h-053/.nvm/versions/node/v22.21.1/bin/npx",
+            "args": [
+                "-y",
+                "@upstash/context7-mcp",
+                "--api-key",
+                "ctx7sk-f809ab67-5d34-4b1b-9968-9f4e8c99f860"
+            ]
+        },
+        "exa": {
+            "type": "stdio",
+            "command": "/home/web-h-053/.nvm/versions/node/v22.21.1/bin/npx",
+            "args": [
+                "-y",
+                "exa-mcp-server",
+                "--api-key",
+                "6a1ca090-7169-4952-8ac7-a5e5885b361c"
+            ]
+        },
+        "github": {
+            "type": "http",
+            "url": "https://api.githubcopilot.com/mcp/"
+        },
+        "serena": {
+            "command": "uvx",
+            "args": [
+                "--from",
+                "git+https://github.com/oraios/serena",
+                "serena",
+                "start-mcp-server",
+                "--project-from-cwd"
+            ],
+            "type": "stdio"
+        },
+        "grep_app_mcp": {
+            "type": "stdio",
+            "command": "node",
+            "args": [
+                "/home/web-h-053/intership/mcp-revise/grep_app_mcp/dist/server-stdio.js"
+            ]
+        },
+        "postgres": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@modelcontextprotocol/server-postgres",
+                "postgresql://postgres:admin@localhost:5432/code_review_agent"
+            ]
+        }
+    },
+    "n8n-mcp": {
+        "command": "npx",
+        "args": [
+            "-y",
+            "supergateway",
+            "--streamableHttp",
+            "http://localhost:5678/mcp-server/http",
+            "--header",
+            "authorization:Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhNjRhZTA1NS1mMzhlLTQzZTUtYmE3NS1iMDYzNjYzZjVmOGEiLCJpc3MiOiJuOG4iLCJhdWQiOiJtY3Atc2VydmVyLWFwaSIsImp0aSI6Ijk3ZDQ2ZGJhLWQyZjktNDY3Mi1hMTdhLWI0ZTdmMTllMjIxMyIsImlhdCI6MTc3MjY5NjAyNH0.ri1S641m6JpawbahOijLt3iB2bmOKCOocyREaZUEJNc"
+        ]
+    }
+}
