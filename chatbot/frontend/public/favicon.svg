@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Chatbot favicon">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#f6c945" stroke="#111111" stroke-width="4"/>
+  <circle cx="24" cy="30" r="4" fill="#111111"/>
+  <circle cx="40" cy="30" r="4" fill="#111111"/>
+  <path d="M20 41c3.2-3.8 7.4-5.7 12-5.7S40.8 37.2 44 41" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg>

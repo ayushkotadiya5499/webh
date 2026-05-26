@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Basic Details</title>
+    <style>
+        :root {
+            --bg-color: #f4f4f9;
+            --container-bg: white;
+            --text-color: #333;
+            --shadow-color: rgba(0,0,0,0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --container-bg: #1e1e1e;
+            --text-color: #f0f0f0;
+            --shadow-color: rgba(0,0,0,0.3);
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: var(--container-bg);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px var(--shadow-color);
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        h1 {
+            text-align: center;
+            color: var(--text-color);
+        }
+        .detail {
+            margin: 15px 0;
+        }
+        .label {
+            font-weight: bold;
+            display: inline-block;
+            width: 120px;
+        }
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            transition: background-color 0.2s;
+        }
+        .theme-toggle:hover {
+            background-color: rgba(0,0,0,0.1);
+        }
+        [data-theme="dark"] .theme-toggle:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+    <div class="container">
+        <h1>Student Basic Details</h1>
+        <div class="detail">
+            <span class="label">Name:</span> John Doe
+        </div>
+        <div class="detail">
+            <span class="label">Age:</span> 20
+        </div>
+        <div class="detail">
+            <span class="label">Roll Number:</span> 2023001
+        </div>
+        <div class="detail">
+            <span class="label">Course:</span> Computer Science
+        </div>
+        <div class="detail">
+            <span class="label">Email:</span> john.doe@example.com
+        </div>
+        <div class="detail">
+            <span class="label">Phone:</span> +1-234-567-890
+        </div>
+    </div>
+
+    <script>
+        // Get the theme toggle button and root element
+        const themeToggle = document.getElementById('themeToggle');
+        const rootElement = document.documentElement;
+
+        // Check for saved theme preference or use system preference
+        const savedTheme = localStorage.getItem('theme');
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+        // Set initial theme
+        if (savedTheme) {
+            rootElement.setAttribute('data-theme', savedTheme);
+        } else {
+            rootElement.setAttribute('data-theme', systemPrefersDark ? 'dark' : 'light');
+        }
+
+        // Update toggle icon based on current theme
+        function updateToggleIcon() {
+            const isDark = rootElement.getAttribute('data-theme') === 'dark';
+            themeToggle.textContent = isDark ? '☀️' : '🌙';
+        }
+
+        // Toggle theme
+        function toggleTheme() {
+            const currentTheme = rootElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            rootElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateToggleIcon();
+        }
+
+        // Event listener for toggle button
+        themeToggle.addEventListener('click', toggleTheme);
+
+        // Initialize icon
+        updateToggleIcon();
+    </script>
+</body>
+</html>

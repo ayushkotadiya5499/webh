@@ -82,19 +82,16 @@ async def github_webhook(request: Request, x_hub_signature_256: str = Header(Non
         # Get the comments URL from the issue object
         comments_url = payload["issue"].get("comments_url", "")
 
-    # 4. Look for the trigger command
-    if pr_body and "@karma" in pr_body:
+    # 4. Look for the trigger command (Case-Insensitive Match)
+    if pr_body and "@karma" in pr_body.lower():
         karma_box = generate_karma_box()
         
         # 5. Execute action back to GitHub
         status = post_github_comment(comments_url, karma_box)
-        if status == 201:
+        if status in [200, 201]:
             return {"status": "success", "message": "Karma comment posted."}
         else:
             return {"status": "error", "message": f"GitHub API responded with code {status}"}
-
-    return {"status": "ignored", "message": "No @karma command detected."}
-
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=1032)

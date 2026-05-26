@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Machine Learning Information</title>
+  <meta name="description" content="A simple HTML page with machine learning information and a day/night theme toggle." />
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #205eb4;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --accent-2: #0f766e;
+      --border: #dbe3f0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #60a5fa;
+      --accent-2: #34d399;
+      --border: #263244;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0.06) 0%, transparent 30%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 14px;
+    }
+
+    .theme-toggle {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease;
+    }
+
+    .theme-toggle:hover { transform: translateY(-1px); }
+
+    header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+    }
+
+    header p {
+      margin: 0;
+      max-width: 70ch;
+      opacity: 0.95;
+      font-size: 1.05rem;
+    }
+
+    .stats,
+    .grid {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stats {
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+
+    .grid {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .stat,
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .stat { text-align: center; }
+
+    .stat strong {
+      display: block;
+      font-size: 1.6rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li { margin-bottom: 10px; }
+
+    .highlight {
+      color: var(--accent-2);
+      font-weight: bold;
+    }
+
+    .note {
+      background: rgba(37, 99, 235, 0.08);
+      border-left: 5px solid var(--accent);
+      padding: 16px 18px;
+      border-radius: 12px;
+      color: var(--text);
+      margin-top: 18px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      margin: 30px 0 10px;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 16px; }
+      header, .card, .stat { border-radius: 16px; }
+      header { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle day and night theme">🌙 Night</button>
+    </div>
+
+    <header>
+      <h1>Machine Learning Information</h1>
+      <p>
+        Machine Learning (ML) is a branch of artificial intelligence that enables computers to learn from data,
+        identify patterns, and make predictions without being explicitly programmed for every task.
+      </p>
+    </header>
+
+    <section class="stats" aria-label="ML quick facts">
+      <div class="stat">
+        <strong>Data</strong>
+        Learns from examples and historical records
+      </div>
+      <div class="stat">
+        <strong>Models</strong>
+        Uses algorithms to find patterns and relationships
+      </div>
+      <div class="stat">
+        <strong>Prediction</strong>
+        Helps forecast outcomes and classify inputs
+      </div>
+      <div class="stat">
+        <strong>Improvement</strong>
+        Gets better as more data becomes available
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>What is Machine Learning?</h2>
+        <p>
+          Machine learning is the process of training a computer system to learn from data.
+          Instead of writing fixed rules, the system discovers patterns and uses them to make decisions.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>Types of Machine Learning</h2>
+        <ul>
+          <li><span class="highlight">Supervised Learning</span> — learns from labeled data.</li>
+          <li><span class="highlight">Unsupervised Learning</span> — finds hidden patterns in unlabeled data.</li>
+          <li><span class="highlight">Reinforcement Learning</span> — learns by trial and error using rewards.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Common Applications</h2>
+        <ul>
+          <li>Spam email filtering</li>
+          <li>Product recommendations</li>
+          <li>Speech recognition</li>
+          <li>Medical diagnosis support</li>
+          <li>Self-driving car systems</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Basic Workflow</h2>
+        <ul>
+          <li>Collect data</li>
+          <li>Clean and prepare data</li>
+          <li>Choose a model</li>
+          <li>Train the model</li>
+          <li>Test and evaluate results</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Why ML Matters</h2>
+      <p>
+        Machine learning helps businesses and researchers solve problems faster, automate repetitive tasks,
+        and make smarter decisions using data-driven insights.
+      </p>
+      <div class="note">
+        <strong>Key idea:</strong> More relevant data and better model tuning usually lead to better ML performance.
+      </div>
+    </section>
+
+    <footer>
+      Built as a simple HTML information page for machine learning.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const themeToggle = document.getElementById('themeToggle');
+      const root = document.documentElement;
+      const storageKey = 'ml-page-theme';
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        themeToggle.textContent = theme === 'dark' ? '☀️ Day' : '🌙 Night';
+        themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to day theme' : 'Switch to night theme');
+      }
+
+      const savedTheme = localStorage.getItem(storageKey);
+      const preferredTheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      applyTheme(savedTheme || preferredTheme);
+
+      themeToggle.addEventListener('click', function () {
+        const currentTheme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem(storageKey, nextTheme);
+        applyTheme(nextTheme);
+      });
+    })();
+  </script>
+</body>
+</html>

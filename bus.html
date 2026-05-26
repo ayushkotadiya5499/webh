@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RedBus - Book Bus Tickets Online</title>
+    <meta name="description" content="Book bus tickets online with RedBus. Find best deals on bus travel across India.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-red: #dc2626;
+            --primary-red-dark: #b91c1c;
+            --primary-red-light: #fee2e2;
+            --white: #ffffff;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--gray-50) 0%, var(--white) 100%);
+            color: var(--gray-800);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: var(--primary-red);
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--primary-red-light);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(220, 38, 38, 0.95), rgba(185, 28, 28, 0.95)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23dc2626"/><path d="M0 0L100 100M100 0L0 100" stroke="%23ffffff" stroke-width="1" opacity="0.1"/></svg>');
+            background-size: cover;
+            padding: 4rem 0;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .search-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-xl);
+            color: var(--gray-800);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--gray-700);
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 3px var(--primary-red-light);
+        }
+
+        .swap-btn {
+            background: var(--primary-red);
+            color: var(--white);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .swap-btn:hover {
+            transform: rotate(180deg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .search-btn {
+            background: var(--primary-red);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            grid-column: 1 / -1;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .search-btn:hover {
+            background: var(--primary-red-dark);
+        }
+
+        .search-btn:active {
+            transform: scale(0.98);
+        }
+
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--gray-600);
+        }
+
+        .bus-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .bus-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            border-left: 4px solid var(--primary-red);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .bus-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .bus-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .bus-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-800);
+        }
+
+        .bus-type {
+            background: var(--primary-red-light);
+            color: var(--primary-red-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .bus-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .price-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-100);
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-red);
+        }
+
+        .book-btn {
+            background: var(--primary-red);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .book-btn:hover {
+            background: var(--primary-red-dark);
+        }
+
+        .amenities {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .amenity {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        .amenity i {
+            color: var(--primary-red);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: 16px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-500);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .seat-map {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .seat {
+            aspect-ratio: 1;
+            background: var(--gray-100);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .seat.available:hover {
+            background: var(--primary-red-light);
+        }
+
+        .seat.selected {
+            background: var(--primary-red);
+            color: var(--white);
+        }
+
+        .seat.booked {
+            background: var(--gray-300);
+            cursor: not-allowed;
+            color: var(--gray-500);
+        }
+
+        .seat-legend {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .legend-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .legend-box.available {
+            background: var(--gray-100);
+        }
+
+        .legend-box.selected {
+            background: var(--primary-red);
+        }
+
+        .legend-box.booked {
+            background: var(--gray-300);
+        }
+
+        footer {
+            background: var(--gray-900);
+            color: var(--white);
+            padding: 3rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-red-light);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--gray-300);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-700);
+            color: var(--gray-400);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .search-card {
+                padding: 1.5rem;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .swap-btn {
+                margin: 0;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Red<span>Bus</span></div>
+                <nav>
+                    <ul>
+                        <li><a href="#"><i class="bi bi-house"></i> Home</a></li>
+                        <li><a href="#"><i class="bi bi-ticket"></i> Book Tickets</a></li>
+                        <li><a href="#"><i class="bi bi-clock-history"></i> My Bookings</a></li>
+                        <li><a href="#"><i class="bi bi-person"></i> Profile</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h1>Book Your Bus Journey</h1>
+                <p>Find and book the best bus tickets across India</p>
+            </div>
+            <div class="search-card">
+                <form class="search-form" id="searchForm">
+                    <div class="form-group">
+                        <label for="from"><i class="bi bi-geo-alt"></i> From</label>
+                        <input type="text" id="from" class="form-control" placeholder="Enter departure city" value="Mumbai">
+                    </div>
+                    <div class="form-group">
+                        <label for="to"><i class="bi bi-geo-alt-fill"></i> To</label>
+                        <input type="text" id="to" class="form-control" placeholder="Enter destination city" value="Delhi">
+                    </div>
+                    <button type="button" class="swap-btn" id="swapBtn">
+                        <i class="bi bi-arrow-up-down"></i>
+                    </button>
+                    <div class="form-group">
+                        <label for="date"><i class="bi bi-calendar"></i> Date of Journey</label>
+                        <input type="date" id="date" class="form-control" value="2026-05-25">
+                    </div>
+                    <div class="form-group">
+                        <label for="passengers"><i class="bi bi-person"></i> Passengers</label>
+                        <select id="passengers" class="form-control">
+                            <option>1 Passenger</option>
+                            <option>2 Passengers</option>
+                            <option>3 Passengers</option>
+                            <option>4+ Passengers</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="search-btn">
+                        <i class="bi bi-search"></i> Search Buses
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Available Buses</h2>
+                <p>Mumbai to Delhi • 25 May 2026 • 2 Passengers</p>
+            </div>
+            <div class="bus-list" id="busList">
+                <div class="bus-card animate-fade-in-up">
+                    <div class="bus-header">
+                        <div>
+                            <div class="bus-name">VRL Travels</div>
+                            <div class="amenities">
+                                <span class="amenity"><i class="bi bi-wifi"></i> WiFi</span>
+                                <span class="amenity"><i class="bi bi-snow"></i> AC</span>
+                                <span class="amenity"><i class="bi bi-cup-hot"></i> Meals</span>
+                            </div>
+                        </div>
+                        <span class="bus-type">Sleeper AC</span>
+                    </div>
+                    <div class="bus-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Departure</span>
+                            <span class="detail-value">06:30 PM</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Arrival</span>
+                            <span class="detail-value">08:00 AM</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Duration</span>
+                            <span class="detail-value">13h 30m</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Rating</span>
+                            <span class="detail-value"><i class="bi bi-star-fill" style="color: #fbbf24;"></i> 4.5</span>
+                        </div>
+                    </div>
+                    <div class="price-section">
+                        <div class="price">₹1,299</div>
+                        <button class="book-btn" onclick="openSeatModal(this)">Select Seats</button>
+                    </div>
+                </div>
+
+                <div class="bus-card animate-fade-in-up" style="animation-delay: 0.1s;">
+                    <div class="bus-header">
+                        <div>
+                            <div class="bus-name">Orange Tours & Travels</div>
+                            <div class="amenities">
+                                <span class="amenity"><i class="bi bi-snow"></i> AC</span>
+                                <span class="amenity"><i class="bi bi-cup-hot"></i> Snacks</span>
+                            </div>
+                        </div>
+                        <span class="bus-type">Seater AC</span>
+                    </div>
+                    <div class="bus-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Departure</span>
+                            <span class="detail-value">08:00 PM</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Arrival</span>
+                            <span class="detail-value">09:30 AM</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Duration</span>
+                            <span class="detail-value">13h 30m</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Rating</span>
+                            <span class="detail-value"><i class="bi bi-star-fill" style="color: #fbbf24;"></i> 4.3</span>
+                        </div>
+                    </div>
+                    <div class="price-section">
+                        <div class="price">₹999</div>
+                        <button class="book-btn" onclick="openSeatModal(this)">Select Seats</button>
+                    </div>
+                </div>
+
+                <div class="bus-card animate-fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="bus-header">
+                        <div>
+                            <div class="bus-name">SRS Travels</div>
+                            <div class="amenities">
+                                <span class="amenity"><i class="bi bi-wifi"></i> WiFi</span>
+                                <span class="amenity"><i class="bi bi-snow"></i> AC</span>
+                                <span class="amenity"><i class="bi bi-tv"></i> Entertainment</span>
+                            </div>
+                        </div>
+                        <span class="bus-type">Sleeper Non-AC</span>
+                    </div>
+                    <div class="bus-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Departure</span>
+                            <span class="detail-value">07:00 PM</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Arrival</span>
+                            <span class="detail-value">07:30 AM</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Duration</span>
+                            <span class="detail-value">12h 30m</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Rating</span>
+                            <span class="detail-value"><i class="bi bi-star-fill" style="color: #fbbf24;"></i> 4.2</span>
+                        </div>
+                    </div>
+                    <div class="price-section">
+                        <div class="price">₹899</div>
+                        <button class="book-btn" onclick="openSeatModal(this)">Select Seats</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="seatModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Select Your Seats</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; margin-bottom: 1rem;">
+                    <strong>VRL Travels • Sleeper AC</strong>
+                    <p style="color: var(--gray-600);">Click on available seats to select them</p>
+                </div>
+                <div class="seat-map" id="seatMap">
+                    <!-- Seats will be generated by JavaScript -->
+                </div>
+                <div class="seat-legend">
+                    <div class="legend-item">
+                        <div class="legend-box available"></div>
+                        <span>Available</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box selected"></div>
+                        <span>Selected</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box booked"></div>
+                        <span>Booked</span>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem; padding: 1rem; background: var(--primary-red-light); border-radius: 8px;">
+                    <strong>Selected Seats: <span id="selectedSeats">None</span></strong>
+                    <div style="margin-top: 0.5rem;">Total: <span id="totalPrice">₹0</span></div>
+                </div>
+                <button class="book-btn" style="width: 100%; margin-top: 1rem;" onclick="proceedToPayment()">Proceed to Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>RedBus</h3>
+                    <p>Your trusted partner for bus ticket bookings across India. Experience comfortable travel with verified operators.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Customer Care</a></li>
+                        <li><a href="#">Cancellation Policy</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="bi bi-envelope"></i> support@redbus.in</li>
+                        <li><i class="bi bi-telephone"></i> 1800-123-456</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 RedBus. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const swapBtn = document.getElementById('swapBtn');
+        const fromInput = document.getElementById('from');
+        const toInput = document.getElementById('to');
+        const seatModal = document.getElementById('seatModal');
+        const seatMap = document.getElementById('seatMap');
+        const selectedSeatsEl = document.getElementById('selectedSeats');
+        const totalPriceEl = document.getElementById('totalPrice');
+
+        swapBtn.addEventListener('click', () => {
+            const temp = fromInput.value;
+            fromInput.value = toInput.value;
+            toInput.value = temp;
+        });
+
+        const bookedSeats = ['1', '3', '7', '12', '15', '20', '22', '25'];
+        let selectedSeats = [];
+        let seatPrice = 1299;
+
+        function generateSeats() {
+            seatMap.innerHTML = '';
+            for (let i = 1; i <= 30; i++) {
+                const seat = document.createElement('div');
+                seat.className = 'seat ' + (bookedSeats.includes(i.toString()) ? 'booked' : 'available');
+                seat.textContent = i;
+                seat.dataset.seat = i;
+                if (!bookedSeats.includes(i.toString())) {
+                    seat.addEventListener('click', toggleSeat);
+                }
+                seatMap.appendChild(seat);
+            }
+        }
+
+        function toggleSeat(e) {
+            const seatNum = e.target.dataset.seat;
+            if (selectedSeats.includes(seatNum)) {
+                selectedSeats = selectedSeats.filter(s => s !== seatNum);
+                e.target.classList.remove('selected');
+            } else {
+                selectedSeats.push(seatNum);
+                e.target.classList.add('selected');
+            }
+            updateSummary();
+        }
+
+        function updateSummary() {
+            selectedSeatsEl.textContent = selectedSeats.length > 0 ? selectedSeats.join(', ') : 'None';
+            totalPriceEl.textContent = selectedSeats.length > 0 ? `₹${selectedSeats.length * seatPrice}` : '₹0';
+        }
+
+        function openSeatModal(btn) {
+            seatPrice = parseInt(btn.parentElement.querySelector('.price').textContent.replace('₹', '').replace(',', ''));
+            selectedSeats = [];
+            generateSeats();
+            updateSummary();
+            seatModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            seatModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function proceedToPayment() {
+            if (selectedSeats.length === 0) {
+                alert('Please select at least one seat');
+                return;
+            }
+            alert(`Booking confirmed! Seats: ${selectedSeats.join(', ')} - Total: ₹${selectedSeats.length * seatPrice}`);
+            closeModal();
+        }
+
+        document.getElementById('searchForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Searching for buses...');
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === seatModal) closeModal();
+        });
+    </script>
+</body>
+</html>
